@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "xTIPP Plugins",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "xTIPP Plugins",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.OIDC Login": {
+    "message": "OIDC Login",
+    "description": "Navbar item with label OIDC Login"
+  },
+  "item.label.REST API": {
+    "message": "REST API",
+    "description": "Navbar item with label REST API"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  },
+  "item.label.This documentation": {
+    "message": "Diese Dokumentation",
+    "description": "Navbar item with label This documentation"
+  }
+}
