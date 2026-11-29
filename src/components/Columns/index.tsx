@@ -1,3 +1,5 @@
+// Source: https://docusaurus.community/knowledge/component-library/new/Columns/
+
 import React, { ReactNode, CSSProperties } from 'react';
 // Import clsx library for conditional classes.
 import clsx from 'clsx'; 
