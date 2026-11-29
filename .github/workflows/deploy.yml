@@ -1,10 +1,13 @@
 name: Deploy to GitHub Pages
 
+# "dev" is the default branch and integration target: pushes and pull requests
+# there are only validated (typecheck + build). Only "main" is deployed to
+# GitHub Pages, typically by merging dev into main.
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,7 @@ permissions:
 
 # One group per pull request (or per branch for pushes). A new push to a pull
 # request cancels its older run, pull requests never wait for or cancel each
-# other or a deploy. Runs on main are not cancelled.
+# other or a deploy. Pushes to main and dev are not cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -31,12 +34,12 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: build
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
