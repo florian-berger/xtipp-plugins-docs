@@ -55,8 +55,8 @@ export default function Button ({
     const variantClass = variant ? `button--${variant}` : '';
     const blockClass = block ? 'button--block' : '';
     const disabledClass = disabled ? 'disabled' : '';
-    // If the button is disabled, set the destination to null.
-    const destination = disabled ? null : link;
+    // If the button is disabled, leave the destination empty. Link accepts undefined, but not null.
+    const destination = disabled ? undefined : link;
     return (
         <Link to={destination}>
             <button
