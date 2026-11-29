@@ -5,8 +5,7 @@ title: Vorlage hinzufügen
 
 # Vorlage hinzufügen
 
-Die Vorlagen der Auswahl **Vorlage** kommen aus der Datei `resources/provider-templates.json` des Plugins. Die Auswahl
-listet sie nach Namen sortiert.
+Die Vorlagen der Auswahl **Vorlage** kommen aus der Datei `resources/provider-templates.json` des Plugins. Du kannst lokal Vorlagen hinzufügen, sie überstehen aber kein Update des Plugins. Besser ist es deshalb, die Vorlage für alle verfügbar zu machen, wie unter [Mitmachen](#contributing) beschrieben.
 
 ```json
 {
@@ -43,16 +42,12 @@ listet sie nach Namen sortiert.
 
 Ein fehlendes Feld wird beim Übernehmen der Vorlage geleert. Client-ID und Client-Secret sind nie Teil einer Vorlage.
 
-Das JSON-Schema `resources/provider-templates.schema.json` beschreibt alle Felder. Die Datei verweist mit `$schema`
-darauf, sodass Editoren wie VS Code oder PhpStorm die Datei schon beim Bearbeiten prüfen.
+Das JSON-Schema `resources/provider-templates.schema.json` beschreibt alle Felder. Die Datei verweist mit `$schema` darauf, sodass Editoren wie VS Code oder PhpStorm die Gültigkeit der Datei schon beim Bearbeiten prüfen.
 
 ## Fehler {/* #errors */}
 
-Ein ungültiger Eintrag wird übersprungen. Fehlt die Datei oder ist sie kein JSON-Objekt mit einem Array `templates`,
-wird die Auswahl ausgeblendet. Beides landet im Log von Laravel, und die Seite zum Anlegen funktioniert weiter.
+Ein ungültiger Eintrag wird übersprungen. Fehlt die Datei oder ist sie kein JSON-Objekt mit einem Array `templates`, wird die Auswahl ausgeblendet. Beides landet im Log von Laravel, und die Seite zum Anlegen funktioniert weiter.
 
 ## Mitmachen {/* #contributing */}
 
-Änderungen an der Datei werden bei einem Update des Plugins überschrieben. Schick neue Vorlagen deshalb bitte als
-[Pull Request](https://github.com/florian-berger/xtipp-oidc-login/pulls). Achte darauf, dass die Konfiguration, die du
-vorschlägst, getestet ist!
+Änderungen an der Datei werden bei einem Update des Plugins überschrieben. Schick neue Vorlagen deshalb bitte als [Pull Request](https://github.com/florian-berger/xtipp-oidc-login/pulls). Achte darauf, dass die Konfiguration, die du vorschlägst, getestet ist!
