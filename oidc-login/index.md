@@ -42,3 +42,7 @@ The interface of the plugin is in German, like xTIPP itself. This documentation 
    - **Otherwise, if [registration is allowed](./settings.md#registration):** the user completes nickname and name (as far as xTIPP asks for them), prefilled from the claims and changeable. An inactive account is created together with the connection, and the admins are notified about the new registration.
 
 The default nickname is the `nickname` claim, then `preferred_username`, then `name`, then the part of the email address before the `@`.
+
+### Preview of the login
+
+![Preview of the login area](@site/static/img/docs/xtipp-oidc-login/login-area.webp)

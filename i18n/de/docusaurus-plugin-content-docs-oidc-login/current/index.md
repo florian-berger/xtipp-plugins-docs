@@ -42,3 +42,7 @@ Die Oberfläche des Plugins ist wie xTIPP selbst auf Deutsch. Diese Dokumentatio
    - **Sonst, wenn die [Registrierung erlaubt](./settings.md#registration) ist:** Der Benutzer ergänzt Nickname und Namen (soweit xTIPP danach fragt), vorausgefüllt aus den Claims und änderbar. Ein inaktives Konto wird zusammen mit der Verknüpfung angelegt, und die Admins werden über die neue Registrierung benachrichtigt.
 
 Der vorgeschlagene Nickname ist der Claim `nickname`, dann `preferred_username`, dann `name`, dann der Teil der E-Mail-Adresse vor dem `@`.
+
+### Vorschau des Logins
+
+![Vorschau des Login-Bereichs](@site/static/img/docs/xtipp-oidc-login/login-area.webp)
