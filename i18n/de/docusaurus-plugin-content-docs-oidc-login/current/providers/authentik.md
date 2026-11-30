@@ -35,6 +35,10 @@ Lege in Authentik einen **OAuth2/OpenID Provider** mit einer Anwendung für xTIP
 3. Übernimm Client-ID und Client-Secret des Providers in Authentik nach xTIPP und speichere.
 4. Kopiere die Redirect-URL mit **Kopieren … → Redirect-URL** und trage sie bei den Redirect-URIs des Providers in Authentik ein.
 
+### Automatische Freischaltung {/* #automatic-approval */}
+
+Können nur vertrauenswürdige Personen über Authentik auf xTIPP zugreifen, zum Beispiel weil die Anwendung an eine Gruppe [gebunden](#authentik-configuration) ist, kannst du beim Anbieter **Neue Registrierungen automatisch freischalten** anhaken. Neue Benutzer sind dann sofort aktiv und müssen nicht von einem Admin freigeschaltet werden. Siehe [Automatische Freischaltung](./index.md#automatic-approval).
+
 ## Launch-URL {/* #launch-url */}
 
 Authentik zeigt den Benutzern ihre Anwendungen auf einem Dashboard (**My applications**). Ein Klick auf die Kachel öffnet die **Launch-URL** der Anwendung. OpenID Connect kennt keine Anmeldung, die der Anbieter startet, deshalb muss die Kachel den Anfang des normalen Ablaufs des Plugins öffnen:

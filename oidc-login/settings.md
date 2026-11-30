@@ -21,7 +21,7 @@ New accounts via OIDC need **both**:
 
 When either is off, only users who already connected a provider can log in with it. Everyone else gets the message *Die Registrierung neuer Konten ist derzeit deaktiviert.*
 
-Accounts created through OIDC are inactive, like a normal registration of xTIPP, and an administrator has to approve them.
+Accounts created through OIDC are inactive, like a normal registration of xTIPP, and an administrator has to approve them. For trusted providers, this approval can be skipped with the setting [Neue Registrierungen automatisch freischalten](./providers/index.md#automatic-approval) of the provider.
 
 ## Providers
 

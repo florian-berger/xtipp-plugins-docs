@@ -28,6 +28,7 @@ Providers are managed by administrators under **Konfiguration → OIDC-Anbieter*
 | Scopes | yes | Separated by spaces, for example `openid email profile`. Must contain `openid`, the plugin does not add it automatically. |
 | Zusätzliche Authorize-Parameter | no | A JSON object whose fields are added to the authorization URL, see [below](#extra-authorize-parameters). |
 | Aktiv | no | Only active providers show a button and accept logins. Removing the check later does not remove already connected identities. |
+| Neue Registrierungen automatisch freischalten | no | New accounts registered through this provider are active right away, see [below](#automatic-approval). Off by default. |
 | Beschriftung Login-Button | no | Text of the button. `$Name` is replaced by the name, for example `Weiter mit $Name`. Empty means *Anmelden mit &lt;Name&gt;*. |
 | Farbe Login-Button | no | Background colour as `#RRGGBB`. |
 | Icon Login-Button | no | Class name of a free Font Awesome icon, for example `fa-brands fa-twitch`. |
@@ -45,6 +46,21 @@ Some providers need additional parameters on the authorization URL. They are ent
 ```json
 {"claims": "{\"id_token\":{\"email\":null,\"email_verified\":null}}"}
 ```
+
+### Automatic approval
+
+By default, accounts registered through OIDC are inactive and an administrator has to approve them. When **Neue Registrierungen automatisch freischalten** is checked for a provider, new registrations through this provider skip that step:
+
+- The account is created active.
+- The user is logged in right away and lands on the start page (`/home`), without a second round trip to the provider.
+- The welcome mail is sent without the hint that the account still has to be approved.
+- The admins are **not** notified about the new registration.
+
+Registration itself still has to be [allowed](../settings.md#registration). The setting only affects new registrations: accounts that are already waiting for approval stay inactive.
+
+:::danger
+Only enable it for providers where exclusively trusted people can sign in, for example an own Keycloak or [Authentik](./authentik.md#automatic-approval) with restricted access. Never enable it for public providers like Discord, Google or Twitch: anyone with an account there could then join without any check.
+:::
 
 ## Redirect URL
 

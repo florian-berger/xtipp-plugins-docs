@@ -10,8 +10,8 @@ Documentation for all of my plugins for [xTIPP](https://xcript.de/), built with 
 
 | Folder | URL | Content |
 |---|---|---|
-| `oidc-login/` | `/oidc-login` | OIDC Login plugin |
-| `rest-api/` | `/rest-api` | REST API plugin |
+| `oidc-login/` | `/oidc-login` | [OIDC Login plugin](https://github.com/florian-berger/xtipp-oidc-login) |
+| `rest-api/` | `/rest-api` | [REST API plugin](https://github.com/florian-berger/xtipp-rest-api) |
 
 Each folder is its own docs instance with its own sidebar, generated from the files (`sidebar_position` in the front
 matter, `_category_.json` for folders). Each plugin can be versioned on its own:

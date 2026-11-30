@@ -24,6 +24,7 @@ The interface of the plugin is in German, like xTIPP itself. This documentation 
 - [Templates](./providers/index.md#templates) for common providers to quickly create additional providers.
 - Login and registration with the authorization code flow, with `state` and `nonce`.
 - New accounts are created inactive, exactly like the normal registration of xTIPP. The welcome mail and the notification of the admins are sent as usual, and admins must approve new users.
+- Per provider, new registrations can be [approved automatically](./providers/index.md#automatic-approval), for example for an own Keycloak or Authentik with only trusted users.
 - The login buttons appear on the normal login page of xTIPP, below the username/password form.
 - Menu entries in the admin center (**Konfiguration → OIDC-Anbieter**) and in the profile menu (**Verknüpfte Konten**).
 - Users connect and disconnect providers for already existing accounts.
@@ -40,6 +41,8 @@ The interface of the plugin is in German, like xTIPP itself. This documentation 
    - **The provider account is already connected:** the user is logged in. Inactive accounts are refused.
    - **The email address belongs to an existing account:** the login is refused, with a hint to log in and link the provider under **Verknüpfte Konten** in the profile menu.
    - **Otherwise, if [registration is allowed](./settings.md#registration):** the user completes nickname and name (as far as xTIPP asks for them), prefilled from the claims and changeable. An inactive account is created together with the connection, and the admins are notified about the new registration.
+
+     If [automatic approval](./providers/index.md#automatic-approval) is enabled for the provider, the account is created active instead, the user is logged in right away and the admins are not notified.
 
 The default nickname is the `nickname` claim, then `preferred_username`, then `name`, then the part of the email address before the `@`.
 

@@ -14,7 +14,7 @@ title: Fehlersuche
 | *Diese E-Mail-Adresse wird bereits verwendet.* | Die E-Mail-Adresse des Kontos beim Anbieter gehört zu einem bestehenden Konto in xTIPP. | Melde dich mit dem bestehenden Konto an und verknüpfe den Anbieter unter **Verknüpfte Konten**. |
 | *Die Registrierung neuer Konten ist derzeit deaktiviert.* | Das Konto beim Anbieter ist nicht verknüpft, und die Registrierung ist aus. | Schalte [beide Einstellungen zur Registrierung](./settings.md#registration) ein, oder verknüpfe den Anbieter mit einem bestehenden Konto. |
 | *Dieses …-Konto ist bereits mit einem anderen Konto auf dieser Seite verknüpft.* | Das Konto beim Anbieter ist mit einem anderen Konto in xTIPP verknüpft. | Hebe zuerst die Verknüpfung im anderen Konto auf. |
-| *Dieser Zugang wurde noch nicht aktiviert. Bitte Geduld oder den Admin kontaktieren! Danke!* | Das Konto existiert, ist aber inaktiv, zum Beispiel eine neue Registrierung, die noch kein Admin freigeschaltet hat. | Aktiviere den Benutzer in der Benutzerverwaltung von xTIPP. |
+| *Dieser Zugang wurde noch nicht aktiviert. Bitte Geduld oder den Admin kontaktieren! Danke!* | Das Konto existiert, ist aber inaktiv, zum Beispiel eine neue Registrierung, die noch kein Admin freigeschaltet hat. | Aktiviere den Benutzer in der Benutzerverwaltung von xTIPP. Bei vertrauenswürdigen Anbietern kommt die [automatische Freischaltung](./providers/index.md#automatic-approval) infrage. |
 
 ## Checkliste für einen neuen Anbieter {/* #checklist-for-a-new-provider */}
 

@@ -24,6 +24,7 @@ Die Oberfläche des Plugins ist wie xTIPP selbst auf Deutsch. Diese Dokumentatio
 - [Vorlagen](./providers/index.md#templates) für gängige Anbieter, um schnell weitere Anbieter anzulegen.
 - Anmeldung und Registrierung mit dem Authorization Code Flow, mit `state` und `nonce`.
 - Neue Konten werden inaktiv angelegt, genau wie bei der normalen Registrierung von xTIPP. Die Willkommensmail und die Benachrichtigung der Admins werden wie gewohnt verschickt, und Admins müssen neue Benutzer freischalten.
+- Pro Anbieter können neue Registrierungen [automatisch freigeschaltet](./providers/index.md#automatic-approval) werden, zum Beispiel für ein eigenes Keycloak oder Authentik mit ausschließlich vertrauenswürdigen Benutzern.
 - Die Login-Buttons erscheinen auf der normalen Login-Seite von xTIPP, unter dem Formular für Benutzername und Passwort.
 - Menüeinträge im Admincenter (**Konfiguration → OIDC-Anbieter**) und im Profilmenü (**Verknüpfte Konten**).
 - Benutzer verknüpfen Anbieter mit ihrem bestehenden Konto und heben Verknüpfungen auch wieder auf.
@@ -40,6 +41,8 @@ Die Oberfläche des Plugins ist wie xTIPP selbst auf Deutsch. Diese Dokumentatio
    - **Das Konto beim Anbieter ist schon verknüpft:** Der Benutzer wird angemeldet. Inaktive Konten werden abgewiesen.
    - **Die E-Mail-Adresse gehört zu einem bestehenden Konto:** Die Anmeldung wird abgelehnt, mit dem Hinweis, sich anzumelden und den Anbieter im Profilmenü unter **Verknüpfte Konten** zu verknüpfen.
    - **Sonst, wenn die [Registrierung erlaubt](./settings.md#registration) ist:** Der Benutzer ergänzt Nickname und Namen (soweit xTIPP danach fragt), vorausgefüllt aus den Claims und änderbar. Ein inaktives Konto wird zusammen mit der Verknüpfung angelegt, und die Admins werden über die neue Registrierung benachrichtigt.
+
+     Ist für den Anbieter die [automatische Freischaltung](./providers/index.md#automatic-approval) eingeschaltet, wird das Konto stattdessen aktiv angelegt, der Benutzer sofort angemeldet, und die Admins werden nicht benachrichtigt.
 
 Der vorgeschlagene Nickname ist der Claim `nickname`, dann `preferred_username`, dann `name`, dann der Teil der E-Mail-Adresse vor dem `@`.
 
