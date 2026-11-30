@@ -40,6 +40,10 @@ In Authentik, create an **OAuth2/OpenID provider** with an application for xTIPP
 3. Copy client ID and client secret of the Authentik provider into xTIPP and save.
 4. Copy the redirect URL with **Kopieren … → Redirect-URL** and add it to the redirect URIs of the Authentik provider.
 
+### Automatic approval
+
+If only trusted people can access xTIPP through Authentik, for example because the application is [bound](#authentik-configuration) to a group, you can check **Neue Registrierungen automatisch freischalten** for the provider. New users are then active right away and do not need to be approved by an admin. See [Automatic approval](./index.md#automatic-approval).
+
 ## Launch URL
 
 Authentik shows the applications of a user on its dashboard (**My applications**). A click on the tile opens the **launch URL** of the application. OpenID Connect has no login that is started by the provider, so the tile has to open the start of the normal flow of the plugin:

@@ -28,6 +28,7 @@ Administratoren verwalten die Anbieter unter **Konfiguration → OIDC-Anbieter**
 | Scopes | ja | Getrennt durch Leerzeichen, zum Beispiel `openid email profile`. Muss `openid` enthalten, das Plugin ergänzt es nicht automatisch. |
 | Zusätzliche Authorize-Parameter | nein | Ein JSON-Objekt, dessen Felder an die Authorize-URL angehängt werden, siehe [unten](#extra-authorize-parameters). |
 | Aktiv | nein | Nur aktive Anbieter zeigen einen Button und nehmen Anmeldungen an. Wird der Haken später entfernt, bleiben bestehende Verknüpfungen erhalten. |
+| Neue Registrierungen automatisch freischalten | nein | Über diesen Anbieter registrierte Konten sind sofort aktiv, siehe [unten](#automatic-approval). Standardmäßig aus. |
 | Beschriftung Login-Button | nein | Text des Buttons. `$Name` wird durch den Namen ersetzt, zum Beispiel `Weiter mit $Name`. Leer heißt *Anmelden mit &lt;Name&gt;*. |
 | Farbe Login-Button | nein | Hintergrundfarbe als `#RRGGBB`. |
 | Icon Login-Button | nein | Klassenname eines kostenlosen Font-Awesome-Icons, zum Beispiel `fa-brands fa-twitch`. |
@@ -45,6 +46,21 @@ Manche Anbieter brauchen zusätzliche Parameter in der Authorize-URL. Du trägst
 ```json
 {"claims": "{\"id_token\":{\"email\":null,\"email_verified\":null}}"}
 ```
+
+### Automatische Freischaltung {/* #automatic-approval */}
+
+Standardmäßig sind über OIDC registrierte Konten inaktiv, und ein Administrator muss sie freischalten. Ist bei einem Anbieter **Neue Registrierungen automatisch freischalten** angehakt, entfällt dieser Schritt für neue Registrierungen über diesen Anbieter:
+
+- Das Konto wird aktiv angelegt.
+- Der Benutzer wird sofort angemeldet und landet auf der Startseite (`/home`), ohne einen zweiten Umweg über den Anbieter.
+- Die Willkommensmail wird ohne den Hinweis verschickt, dass das Konto noch freigeschaltet werden muss.
+- Die Admins werden **nicht** über die neue Registrierung benachrichtigt.
+
+Die Registrierung selbst muss weiterhin [erlaubt](../settings.md#registration) sein. Die Einstellung wirkt nur auf neue Registrierungen: Konten, die schon auf ihre Freischaltung warten, bleiben inaktiv.
+
+:::danger
+Schalte sie nur für Anbieter ein, bei denen sich ausschließlich vertrauenswürdige Personen anmelden können, zum Beispiel ein eigenes Keycloak oder [Authentik](./authentik.md#automatic-approval) mit eingeschränktem Zugriff. Schalte sie nie für öffentliche Anbieter wie Discord, Google oder Twitch ein: Sonst könnte jeder mit einem Konto dort ohne jede Prüfung mitmachen.
+:::
 
 ## Redirect-URL {/* #redirect-url */}
 

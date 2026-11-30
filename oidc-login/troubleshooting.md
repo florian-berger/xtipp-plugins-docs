@@ -14,7 +14,7 @@ title: Troubleshooting
 | *Diese E-Mail-Adresse wird bereits verwendet.* | The email address of the provider account belongs to an existing xTIPP account. | Log in with the existing account and link the provider under **Verknüpfte Konten**. |
 | *Die Registrierung neuer Konten ist derzeit deaktiviert.* | The provider account is not linked, and registration is off. | Turn on [both registration settings](./settings.md#registration), or link the provider to an existing account. |
 | *Dieses …-Konto ist bereits mit einem anderen Konto auf dieser Seite verknüpft.* | The provider account is linked to another xTIPP account. | Remove the link in the other account first. |
-| *Dieser Zugang wurde noch nicht aktiviert. Bitte Geduld oder den Admin kontaktieren! Danke!* | The account exists but is inactive, for example a new registration that no admin has approved yet. | Activate the user in the user management of xTIPP. |
+| *Dieser Zugang wurde noch nicht aktiviert. Bitte Geduld oder den Admin kontaktieren! Danke!* | The account exists but is inactive, for example a new registration that no admin has approved yet. | Activate the user in the user management of xTIPP. For trusted providers, consider [automatic approval](./providers/index.md#automatic-approval). |
 
 ## Checklist for a new provider
 

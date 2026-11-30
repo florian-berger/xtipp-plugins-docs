@@ -21,7 +21,7 @@ Für neue Konten über OIDC müssen **beide** eingeschaltet sein:
 
 Ist eine davon aus, können sich nur Benutzer mit einem Anbieter anmelden, die ihn schon verknüpft haben. Alle anderen erhalten die Meldung *Die Registrierung neuer Konten ist derzeit deaktiviert.*
 
-Über OIDC angelegte Konten sind inaktiv, wie bei einer normalen Registrierung von xTIPP, und ein Administrator muss sie freischalten.
+Über OIDC angelegte Konten sind inaktiv, wie bei einer normalen Registrierung von xTIPP, und ein Administrator muss sie freischalten. Bei vertrauenswürdigen Anbietern lässt sich diese Freischaltung mit der Einstellung [Neue Registrierungen automatisch freischalten](./providers/index.md#automatic-approval) des Anbieters überspringen.
 
 ## Anbieter {/* #providers */}
 
