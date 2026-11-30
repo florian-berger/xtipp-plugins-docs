@@ -5,7 +5,7 @@ title: Endpoints
 
 # Endpoints
 
-The complete reference with all fields is the Swagger UI of your installation at `/api/docs` (the OpenAPI description
+The complete reference with all fields is the Swagger UI of your installation at `XTIPP_DOMAIN/api/docs` (the OpenAPI description
 is at `/api/docs/openapi.json`). This page gives an overview and the rules that are worth knowing.
 
 ## Conventions
@@ -18,30 +18,7 @@ is at `/api/docs/openapi.json`). This page gives an overview and the rules that 
   {"message": "The home goals field must be present.", "errors": {"home_goals": ["The home goals field must be present."]}}
   ```
 
-- Users in answers contain only `id` and the display name the website shows, never email addresses.
-
-## Overview
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/leagues` | All leagues made available by the administrator |
-| GET | `/leagues/{league}/seasons` | Seasons of a league |
-| GET | `/seasons/{season}/matchdays` | Matchdays and rounds of a season (`key` is the identifier below) |
-| GET | `/seasons/{season}/matchdays/{matchday}` | One matchday/round with its games |
-| GET | `/seasons/{season}/matchdays/{matchday}/tips` | Your own tips with points |
-| GET | `/seasons/{season}/matchdays/{matchday}/overview` | Tip overview: tips of all users and distribution |
-| GET | `/seasons/{season}/ranking?from=&to=` | Single ranking of a season, optionally between two matchdays |
-| GET | `/leagues/{league}/ranking/all-time` | All-time ranking of a league |
-| PUT | `/games/{game}/tip` | Create or change your tip, both values `null` delete it |
-| DELETE | `/games/{game}/tip` | Delete your tip |
-| GET | `/seasons/{season}/bonus-questions` | Bonus questions of a season with your answers |
-| GET | `/bonus-questions/{bonus}` | One bonus question with your answers |
-| GET | `/bonus-questions/{bonus}/clubs?search=` | Clubs/countries which can be chosen for a question |
-| GET | `/bonus-questions/{bonus}/players?club=&search=` | Players of a club which can be chosen (questions of type `player`) |
-| PUT | `/bonus-questions/{bonus}/answers` | Set your answers, an empty list deletes them |
-| DELETE | `/bonus-questions/{bonus}/answers` | Delete your answers |
-
-`{matchday}` is a key of the matchday list, for example `matchday_5` or `round_12-13`, exactly like on the website.
+- Users in answers contain only `id` and the display name the website shows. Email addresses and other **P**ersonally **I**dentifiable **I**nformation (PII) are never returned by the API.
 
 ## Example: placing a tip
 

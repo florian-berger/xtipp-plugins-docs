@@ -17,15 +17,12 @@ The settings are shown by xTIPP under **Konfiguration → Erweiterungen → OIDC
 New accounts via OIDC need **both**:
 
 - `oidc_allow_registration` of this plugin, and
-- the general registration setting of xTIPP (`registration-enable`).
+- the general registration setting of xTIPP (`registration-enable` at **Konfiguration → xTIPP → Registrierungen erlauben**).
 
-When either is off, only users who already connected a provider can log in with it. Everyone else gets the message
-*Die Registrierung neuer Konten ist derzeit deaktiviert.*
+When either is off, only users who already connected a provider can log in with it. Everyone else gets the message *Die Registrierung neuer Konten ist derzeit deaktiviert.*
 
-Accounts created through OIDC are inactive, like a normal registration of xTIPP, and an administrator has to approve
-them.
+Accounts created through OIDC are inactive, like a normal registration of xTIPP, and an administrator has to approve them. For trusted providers, this approval can be skipped with the setting [Neue Registrierungen automatisch freischalten](./providers/index.md#automatic-approval) of the provider.
 
 ## Providers
 
-The providers are not plugin settings, because a setting of xTIPP is limited to 400 characters. They are managed on
-their own page, see [Setting up providers](./providers/index.md).
+A list of all allowed OIDC providers can be configured on an own page in the admin center. See [Setting up providers](./providers/index.md) for more information.

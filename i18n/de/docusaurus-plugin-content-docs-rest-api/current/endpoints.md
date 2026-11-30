@@ -5,7 +5,7 @@ title: Endpoints
 
 # Endpoints
 
-Die vollständige Referenz mit allen Feldern ist die Swagger-UI deiner Installation unter `/api/docs` (die
+Die vollständige Referenz mit allen Feldern ist die Swagger-UI deiner Installation unter `XTIPP_DOMAIN/api/docs` (die
 OpenAPI-Beschreibung liegt unter `/api/docs/openapi.json`). Diese Seite gibt einen Überblick und nennt die Regeln, die
 du kennen solltest.
 
@@ -19,32 +19,8 @@ du kennen solltest.
   {"message": "The home goals field must be present.", "errors": {"home_goals": ["The home goals field must be present."]}}
   ```
 
-- Benutzer in Antworten enthalten nur die `id` und den Anzeigenamen, den auch die Webseite zeigt, nie
-  E-Mail-Adressen.
-
-## Überblick {/* #overview */}
-
-| Methode | Pfad | Zweck |
-|---|---|---|
-| GET | `/leagues` | Alle Ligen, die der Administrator freigegeben hat |
-| GET | `/leagues/{league}/seasons` | Saisons einer Liga |
-| GET | `/seasons/{season}/matchdays` | Spieltage und Runden einer Saison (`key` ist die Kennung unten) |
-| GET | `/seasons/{season}/matchdays/{matchday}` | Ein Spieltag/eine Runde mit den Spielen |
-| GET | `/seasons/{season}/matchdays/{matchday}/tips` | Deine eigenen Tipps mit Punkten |
-| GET | `/seasons/{season}/matchdays/{matchday}/overview` | Tippübersicht: Tipps aller Benutzer und Verteilung |
-| GET | `/seasons/{season}/ranking?from=&to=` | Rangliste einer Saison, optional zwischen zwei Spieltagen |
-| GET | `/leagues/{league}/ranking/all-time` | Ewige Rangliste einer Liga |
-| PUT | `/games/{game}/tip` | Tipp abgeben oder ändern, beide Werte `null` löschen ihn |
-| DELETE | `/games/{game}/tip` | Tipp löschen |
-| GET | `/seasons/{season}/bonus-questions` | Bonusfragen einer Saison mit deinen Antworten |
-| GET | `/bonus-questions/{bonus}` | Eine Bonusfrage mit deinen Antworten |
-| GET | `/bonus-questions/{bonus}/clubs?search=` | Vereine/Länder, die für eine Frage auswählbar sind |
-| GET | `/bonus-questions/{bonus}/players?club=&search=` | Auswählbare Spieler eines Vereins (Fragen vom Typ `player`) |
-| PUT | `/bonus-questions/{bonus}/answers` | Deine Antworten setzen, eine leere Liste löscht sie |
-| DELETE | `/bonus-questions/{bonus}/answers` | Deine Antworten löschen |
-
-`{matchday}` ist eine Kennung aus der Liste der Spieltage, zum Beispiel `matchday_5` oder `round_12-13`, genau wie auf
-der Webseite.
+- Benutzer in Antworten enthalten nur die `id` und den Anzeigenamen, den auch die Webseite zeigt. E-Mail-Adressen und
+  andere personenbezogene Daten (**P**ersonally **I**dentifiable **I**nformation, PII) gibt die API nie zurück.
 
 ## Beispiel: einen Tipp abgeben {/* #example-placing-a-tip */}
 

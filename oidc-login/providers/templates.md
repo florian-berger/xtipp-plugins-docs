@@ -5,8 +5,7 @@ title: Adding a template
 
 # Adding a template
 
-The templates of the dropdown **Vorlage** come from `resources/provider-templates.json` of the plugin. The dropdown
-lists them sorted by name.
+The templates of the dropdown **Vorlage** come from `resources/provider-templates.json` of the plugin. You can add templates locally, but they won't survive a plugin update. Because of this, the better choice is making the template available for everyone as explained at [Contributing](#contributing).
 
 ```json
 {
@@ -43,16 +42,12 @@ lists them sorted by name.
 
 A missing field is emptied when the template is applied. Client ID and client secret are never part of a template.
 
-The JSON Schema `resources/provider-templates.schema.json` describes all fields. The file links it with `$schema`, so
-editors like VS Code or PhpStorm check the file while you edit it.
+The JSON Schema `resources/provider-templates.schema.json` describes all fields. The file links it with `$schema`, so editors like VS Code or PhpStorm check the validity of the file while editing.
 
 ## Errors
 
-An invalid entry is skipped. If the file is missing, or is not a JSON object with an array `templates`, the dropdown
-is hidden. Both are written to the log of Laravel, and the create page keeps working.
+An invalid entry is skipped. If the file is missing, or is not a JSON object with an array `templates`, the dropdown is hidden. Both are written to the log of Laravel, and the create page keeps working.
 
 ## Contributing
 
-Changes to the file are overwritten by an update of the plugin, so please send new templates as a
-[pull request](https://github.com/florian-berger/xtipp-oidc-login/pulls). Make sure that the configuration you suggest
-is tested!
+Changes to the file are overwritten by an update of the plugin, so please send new templates as a [pull request](https://github.com/florian-berger/xtipp-oidc-login/pulls). Make sure that the configuration you suggest is tested!
